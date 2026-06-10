@@ -1,493 +1,1222 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🦈 澎湖南方四島潛旅 3 天手札</title>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif; }
-  button { font-family: inherit; }
-  #root { min-height: 100vh; }
-</style>
-<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="沖繩之旅">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0891b2">
+    <title>2026 沖繩 5 天 4 夜家族旅行 🌊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* ========================================
+   CSS 變數 — 改這裡就能換整套配色
+   ======================================== */
+:root {
+    --primary: #0891b2;
+    --primary-dark: #0e7490;
+    --primary-darker: #155e75;
+    --primary-light: #a5f3fc;
+    --primary-lighter: #ecfeff;
+    --accent: #f97316;
+    --accent-light: #ffedd5;
+    --surface: #ffffff;
+    --bg: #f0fdfa;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-light: #94a3b8;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+    --font-zh: 'Noto Sans TC', sans-serif;
+    --font-en: 'Outfit', sans-serif;
+    --nav-height: 72px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-zh);
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   Hero 區
+   ======================================== */
+.hero {
+    background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary) 50%, #06b6d4 100%);
+    color: #fff;
+    padding: 60px 20px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.08) 0%, transparent 50%);
+    animation: shimmer 8s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+    from { transform: translate(0, 0); }
+    to { transform: translate(5%, -5%); }
+}
+.hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-family: var(--font-en);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    position: relative;
+}
+.hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+}
+.hero-sub {
+    font-size: 15px;
+    opacity: 0.85;
+    position: relative;
+}
+.hero-dates {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-top: 16px;
+    font-family: var(--font-en);
+    font-weight: 500;
+    font-size: 14px;
+    position: relative;
+}
+.hero-members {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    position: relative;
+}
+.hero-members span {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 12px;
+}
+#countdown {
+    margin-top: 14px;
+    font-size: 13px;
+    opacity: 0.9;
+    position: relative;
+    font-family: var(--font-en);
+}
+
+/* ========================================
+   通用元件
+   ======================================== */
+.container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+.section { display: none; padding: 20px 0 30px; }
+.section.active { display: block; }
+.section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+}
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.card-label {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 2px;
+}
+.card-value {
+    font-size: 15px;
+    font-weight: 500;
+}
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+.info-row:last-child { border-bottom: none; }
+.tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.tag-blue { background: var(--primary-lighter); color: var(--primary-dark); }
+.tag-orange { background: var(--accent-light); color: var(--accent); }
+.tag-green { background: #d1fae5; color: #059669; }
+
+/* 航班視覺化 */
+.flight-visual {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    gap: 12px;
+}
+.flight-point { text-align: center; flex-shrink: 0; }
+.flight-point .code {
+    font-family: var(--font-en);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+.flight-point .time {
+    font-family: var(--font-en);
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+.flight-line {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+}
+.flight-line::before {
+    content: '✈';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+}
+
+/* 費用表格 */
+.cost-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+.cost-table th {
+    text-align: left;
+    padding: 8px 6px;
+    font-weight: 500;
+    color: var(--text-light);
+    font-size: 12px;
+    border-bottom: 2px solid var(--border);
+}
+.cost-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+}
+.cost-table td:last-child {
+    text-align: right;
+    font-family: var(--font-en);
+    font-weight: 600;
+}
+.cost-table tr:last-child td { border-bottom: none; }
+.cost-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0 0;
+    margin-top: 8px;
+    border-top: 2px solid var(--primary-light);
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+/* ========================================
+   行程時間軸
+   ======================================== */
+.day-card { position: relative; }
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.day-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), #06b6d4);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+.day-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+.day-title {
+    font-weight: 700;
+    font-size: 16px;
+}
+.timeline-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-time {
+    font-family: var(--font-en);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    min-width: 52px;
+    flex-shrink: 0;
+    padding-top: 2px;
+}
+.timeline-content { flex: 1; }
+.timeline-content .title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.timeline-content .desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+/* ========================================
+   清單（準備項目 & 必買物品）
+   ======================================== */
+.subtab-bar {
+    display: flex;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+}
+.subtab {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+}
+.subtab.active { background: var(--primary); color: #fff; }
+.subcontent { display: none; }
+.subcontent.active { display: block; }
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.check-item.checked { opacity: 0.5; }
+.check-item.checked .check-text { text-decoration: line-through; }
+.check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 12px;
+}
+.check-item.checked .check-box {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+}
+.check-text { font-size: 14px; flex: 1; }
+.check-category {
+    font-size: 11px;
+    color: var(--text-light);
+}
+.add-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.add-input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-family: var(--font-zh);
+    outline: none;
+    transition: border-color 0.2s;
+}
+.add-input:focus { border-color: var(--primary); }
+.add-btn {
+    padding: 10px 18px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.add-btn:active { transform: scale(0.95); }
+.progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #06b6d4);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+.progress-text {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    text-align: right;
+}
+
+/* ========================================
+   記帳功能
+   ======================================== */
+.expense-form {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+}
+.form-group { margin-bottom: 14px; }
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    display: block;
+}
+.form-input, .form-select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-family: var(--font-zh);
+    outline: none;
+    background: #fff;
+    -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus { border-color: var(--primary); }
+.form-row { display: flex; gap: 10px; }
+.form-row .form-group { flex: 1; }
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary), #06b6d4);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font-zh);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.submit-btn:active { transform: scale(0.97); }
+.expense-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.summary-card {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+.summary-card .label { font-size: 12px; color: var(--text-light); }
+.summary-card .amount {
+    font-family: var(--font-en);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-top: 4px;
+}
+.summary-card .currency { font-size: 13px; color: var(--text-secondary); }
+.expense-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+}
+.expense-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+.expense-info { flex: 1; }
+.expense-info .name { font-weight: 600; font-size: 14px; }
+.expense-info .meta { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+.expense-amount {
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+.expense-delete {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    margin-left: 4px;
+}
+.expense-delete:hover { color: var(--danger); }
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+}
+.empty-state .icon { font-size: 40px; margin-bottom: 10px; }
+
+/* ========================================
+   底部導航列
+   ======================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    z-index: 100;
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 12px;
+    transition: all 0.2s;
+    border: none;
+    background: none;
+    font-family: var(--font-zh);
+}
+.nav-item.active { color: var(--primary); }
+.nav-icon { font-size: 22px; }
+
+/* ========================================
+   動畫
+   ======================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.card { animation: fadeInUp 0.4s ease both; }
+.card:nth-child(2) { animation-delay: 0.05s; }
+.card:nth-child(3) { animation-delay: 0.1s; }
+.card:nth-child(4) { animation-delay: 0.15s; }
+
+/* RWD */
+@media (min-width: 520px) {
+    .container { padding: 0 24px; }
+    .hero { padding: 80px 24px 48px; }
+    .hero h1 { font-size: 34px; }
+}
+    </style>
 </head>
 <body>
-<div id="root"></div>
-<script type="text/babel">
 
-// ═══════════════════════════════════════════════════════════════════
-// 🔧🔧🔧 【資料區】— 只要改這裡就能換行程！🔧🔧🔧
-//
-//   📝 編輯方式：
-//   1. 用 VS Code 或任何文字編輯器打開這個 index.html
-//   2. 修改下方 TRIP 裡面的文字（標題、時間、描述…）
-//   3. 存檔後，在瀏覽器重新整理就能看到效果
-//   4. 部署：整個檔案丟到 GitHub Pages 就完成！
-//
-//   ⚠️ 注意：
-//   - 文字要用 "雙引號" 包起來
-//   - 每一項之間要有 , 逗號
-//   - emoji 可以直接貼上
-//
-// ═══════════════════════════════════════════════════════════════════
+<!-- ========================================
+     Hero 區 — 修改旅行標題、日期、成員
+     ======================================== -->
+<div class="hero">
+    <div class="hero-badge">🌺 Family Trip · Okinawa 2026</div>
+    <h1>沖繩 5 天 4 夜家族旅行</h1>
+    <p class="hero-sub">一起在沖繩留下美好回憶 🌊</p>
+    <div class="hero-dates">📅 2026 / 6 / 23 — 6 / 27</div>
+    <div class="hero-members">
+        <span>👨 爸爸</span>
+        <span>👩 媽媽</span>
+        <span>🧑 三鄺</span>
+        <span>🐾 Reya</span>
+        <span>🐾 Luka</span>
+    </div>
+    <div id="countdown"></div>
+</div>
 
-const TRIP = {
-  // ── 基本資訊 ──
-  title: "探索南方四島",
-  subtitle: "🦈 澎湖南方四島潛旅 3 天手札",
-  tagline: "一起探索全台灣生態最好的澎湖南方四島！🤟🦈🌅",
-  dateRange: "2026 / 7/17 – 7/19",
+<!-- ========================================
+     所有內容區
+     ======================================== -->
+<div class="container">
 
-  // ── 天氣查詢座標（改目的地就改這裡）──
-  location: { lat: 23.25, lng: 119.60, name: "澎湖南方四島" },
+<!-- ===== Tab 1：交通住宿 ===== -->
+<div id="tab-transport" class="section active">
+    <h2 class="section-title">✈️ 航班資訊</h2>
 
-  // ── Hero 區 ──
-  hero: { emoji: "🦈", greeting: "潛進蔚藍，探索台灣最美海底！" },
+    <!-- 去程 -->
+    <div class="card">
+        <div class="card-title"><span class="tag tag-blue">去程</span> 中華航空 CI0122</div>
+        <div class="flight-visual">
+            <div class="flight-point">
+                <div class="code">TPE</div>
+                <div class="time">17:05</div>
+            </div>
+            <div class="flight-line"></div>
+            <div class="flight-point">
+                <div class="code">OKA</div>
+                <div class="time">19:45</div>
+            </div>
+        </div>
+        <div class="info-row">
+            <span class="card-label">日期</span>
+            <span class="card-value">2026 / 6 / 23（一）</span>
+        </div>
+        <table class="cost-table">
+            <thead><tr><th>成員</th><th>費用</th></tr></thead>
+            <tbody>
+                <tr><td>👨 爸爸</td><td>$6,500</td></tr>
+                <tr><td>👩 媽媽</td><td>$6,500</td></tr>
+                <tr><td>🧑 三鄺</td><td>Free ✨</td></tr>
+                <tr><td>🐾 Reya + Luka</td><td>$11,941</td></tr>
+            </tbody>
+        </table>
+        <div class="cost-total">
+            <span>去程合計</span>
+            <span>$24,941</span>
+        </div>
+    </div>
 
-  // ── 快速資訊標籤 ──
-  info: [
-    { icon: "🤿", text: "3 天 7 潛（空氣）" },
-    { icon: "🚢", text: "艾妲號・船宿個人艙" },
-    { icon: "🌊", text: "25～26°C 夏季海況" },
-    { icon: "📍", text: "嘉義布袋 ⇄ 南方四島" },
-  ],
+    <!-- 回程 -->
+    <div class="card">
+        <div class="card-title"><span class="tag tag-orange">回程</span> 泰國越捷航空 VZ569</div>
+        <div class="flight-visual">
+            <div class="flight-point">
+                <div class="code">OKA</div>
+                <div class="time">18:20</div>
+            </div>
+            <div class="flight-line"></div>
+            <div class="flight-point">
+                <div class="code">TPE</div>
+                <div class="time">18:55</div>
+            </div>
+        </div>
+        <div class="info-row">
+            <span class="card-label">日期</span>
+            <span class="card-value">2026 / 6 / 27（五）</span>
+        </div>
+        <table class="cost-table">
+            <thead><tr><th>成員</th><th>費用</th></tr></thead>
+            <tbody>
+                <tr><td>👨 爸爸</td><td>$7,629</td></tr>
+                <tr><td>👩 媽媽</td><td>$7,629</td></tr>
+                <tr><td>🧑 三鄺</td><td>$7,629</td></tr>
+                <tr><td>🐾 Reya</td><td>$7,629</td></tr>
+                <tr><td>🐾 Luka</td><td>$7,629</td></tr>
+            </tbody>
+        </table>
+        <div class="cost-total">
+            <span>回程合計</span>
+            <span>$38,145</span>
+        </div>
+    </div>
 
-  // ── 配色主題（可自行調色）──
-  theme: {
-    primary: "#0c2461",
-    primaryLight: "#e8eef8",
-    accent: "#e67e22",
-    accentLight: "#fef4e8",
-    bg: "#f0f4f8",
-    card: "#ffffff",
-    text: "#1a1a2e",
-    textLight: "#5a6a7a",
-    success: "#27ae60",
-    heroGradient: "linear-gradient(135deg, #0c2461 0%, #1e3799 30%, #0984e3 65%, #00cec9 100%)",
-  },
+    <h2 class="section-title" style="margin-top:10px;">🏨 住宿資訊</h2>
 
-  // ── 費用明細 ──
-  fees: {
-    included: [
-      "艾妲號個人艙 2 晚",
-      "3 天 7 潛（空氣瓶）",
-      "潛水期間早餐 ×2 + 午餐 ×3 + 晚餐 ×2",
-      "嘉義公主遊艇碼頭 ⇄ 澎湖 交通船",
-      "旅行社責任險 250 萬",
-    ],
-    excluded: [
-      "裝備租借、個人消費",
-      "來回高鐵票",
-      "旅途中額外加潛",
-      "陸上自選行程",
-      "未列在「費用包含」的費用",
-    ],
-  },
+    <!-- 住宿 1 -->
+    <div class="card">
+        <div class="card-title">🏨 東急 STAY 沖繩那霸飯店</div>
+        <div class="info-row">
+            <span class="card-label">入住日期</span>
+            <span class="card-value">6/23 — 6/25（2 晚）</span>
+        </div>
+        <div class="info-row">
+            <span class="card-label">房型</span>
+            <span class="card-value">雙床房 × 2 間</span>
+        </div>
+        <div class="info-row">
+            <span class="card-label">住宿費用</span>
+            <span class="card-value" style="color:var(--accent);font-weight:700;">$13,692</span>
+        </div>
+    </div>
 
-  // ── 資格要求 ──
-  qualification: {
-    title: "建議潛水資格",
-    items: [
-      { icon: "🎓", text: "進階潛水員（AOWD）" },
-      { icon: "🫧", text: "高氧執照（EAN）" },
-      { icon: "📝", text: "或 具備深潛、船潛專長視同" },
-      { icon: "🔢", text: "50 支以上潛水經驗" },
-    ],
-    note: "潛水店將依照大家能力安排潛點",
-  },
+    <!-- 住宿 2 -->
+    <div class="card">
+        <div class="card-title">🏨 沖繩北谷柔婕閣飯店</div>
+        <div class="info-row">
+            <span class="card-label">入住日期</span>
+            <span class="card-value">6/25 — 6/27（2 晚）</span>
+        </div>
+        <div class="info-row">
+            <span class="card-label">高級雙床房（30㎡）</span>
+            <span class="card-value" style="color:var(--accent);font-weight:700;">$9,173</span>
+        </div>
+        <div class="info-row">
+            <span class="card-label">中等雙床房（22㎡）</span>
+            <span class="card-value" style="color:var(--accent);font-weight:700;">$8,002</span>
+        </div>
+    </div>
 
-  // ══════════════════════════════════════════
-  // ── 每日行程（最常需要修改的部分）──
-  // ══════════════════════════════════════════
-  days: [
-    // ────────── DAY 1 ──────────
-    {
-      date: "7/17（四）",
-      label: "DAY 1",
-      title: "嘉義出港・南方四島初潛",
-      subtitle: "登船啟航，直奔蔚藍深處 🚢 今日 2 潛",
-      diveCount: 2,
-      mapCenter: { lat: 23.32, lng: 119.90, zoom: 9 },
-      stats: [
-        { label: "今日潛數", value: "2 潛", icon: "🤿" },
-        { label: "航行距離", value: "~60 km", icon: "🚢" },
-        { label: "航程時間", value: "~2.5 hr", icon: "⏱️" },
-      ],
-      schedule: [
-        { time: "08:50", title: "嘉義公主遊艇碼頭集合", icon: "📍", desc: "布袋港集合，找到艾妲號停靠位置", tag: "交通", coords: { lat: 23.3748, lng: 120.1625 } },
-        { time: "09:00", title: "裝備組裝 & 上船", icon: "🧰", desc: "整理個人裝備、確認氣瓶、BCD、電腦錶設定", tag: "潛水", coords: { lat: 23.3748, lng: 120.1625 } },
-        { time: "09:30", title: "啟航！前往南方四島", icon: "🚢", desc: "航程約 2～2.5 小時，可在船上休息或欣賞海景", tag: "交通", coords: { lat: 23.32, lng: 119.92 } },
-        { time: "11:30", title: "第 1 潛｜東吉燈塔外礁 🫧", icon: "🤿", desc: "南方四島首潛！東吉嶼燈塔外側礁區，珊瑚覆蓋率極高，暖身適應船潛節奏", tag: "潛水", coords: { lat: 23.2583, lng: 119.6694 } },
-        { time: "12:30", title: "午餐（船上簡餐）", icon: "🍱", desc: "水面休息，補充水分和能量", tag: "美食", coords: { lat: 23.2583, lng: 119.6694 } },
-        { time: "14:00", title: "第 2 潛｜鋤頭嶼古城牆 🫧", icon: "🤿", desc: "鋤頭嶼古城牆地形，壯觀的岩壁結構搭配豐富軟珊瑚", tag: "潛水", coords: { lat: 23.2583, lng: 119.6361 } },
-        { time: "16:00", title: "水面休息 & 自由時間", icon: "☀️", desc: "整理裝備、寫潛水日誌、在甲板上吹風看海", tag: "休息", coords: { lat: 23.2400, lng: 119.5500 } },
-        { time: "17:30", title: "入港七美", icon: "🏝️", desc: "艾妲號停靠七美港，準備上岸", tag: "交通", coords: { lat: 23.2069, lng: 119.4289 } },
-        { time: "18:30", title: "岸上晚餐（七美）", icon: "🦞", desc: "七美島上海鮮餐廳，享受在地鮮味", tag: "美食", coords: { lat: 23.2069, lng: 119.4289 } },
-        { time: "20:00", title: "回船休息", icon: "🛏️", desc: "回到艾妲號個人艙，養精蓄銳迎接明天 3 潛日！", tag: "住宿", coords: { lat: 23.2069, lng: 119.4289 } },
-      ],
-      food: [
-        { name: "船上午餐", desc: "船上簡餐，方便水面休息時補給", price: "含在費用", rating: "🚢 船上" },
-        { name: "七美岸上晚餐", desc: "七美在地海鮮餐廳，新鮮漁獲", price: "含在費用", rating: "🏝️ 七美" },
-      ],
-      tips: [
-        "🕐 集合時間是 08:50，請提早抵達！遲到船不等人",
-        "🚗 嘉義公主遊艇碼頭有免費停車，自駕很方便",
-        "💊 會暈船的話，建議上船前 30 分鐘先吃暈船藥",
-        "🫧 第一潛先做好中性浮力 check，適應船潛節奏",
-        "🍽️ 早餐自理，建議在嘉義先吃飽再上船",
-      ],
-    },
+    <h2 class="section-title" style="margin-top:10px;">🚗 租車資訊</h2>
 
-    // ────────── DAY 2 ──────────
-    {
-      date: "7/18（五）",
-      label: "DAY 2",
-      title: "潛好潛滿！三潛日",
-      subtitle: "上午兩潛、下午一潛，盡情探索南方四島海底世界 🐠",
-      diveCount: 3,
-      mapCenter: { lat: 23.24, lng: 119.58, zoom: 11 },
-      stats: [
-        { label: "今日潛數", value: "3 潛", icon: "🤿" },
-        { label: "累計潛數", value: "5 / 7", icon: "📊" },
-        { label: "水溫預估", value: "26~28°C", icon: "🌡️" },
-      ],
-      schedule: [
-        { time: "06:30", title: "早餐（船上簡餐）", icon: "☀️", desc: "早起吃早餐，準備迎接充實的三潛日", tag: "美食", coords: { lat: 23.2069, lng: 119.4289 } },
-        { time: "07:30", title: "出港前往潛點", icon: "🚢", desc: "離開七美港，前往今日潛點區域", tag: "交通", coords: { lat: 23.2400, lng: 119.5500 } },
-        { time: "08:30", title: "第 3 潛｜沈船 🫧", icon: "🤿", desc: "清晨潛！探索水下沈船遺跡，能見度通常最佳的時段", tag: "潛水", coords: { lat: 23.2583, lng: 119.6694 } },
-        { time: "10:00", title: "水面休息", icon: "☕", desc: "水面休息時間至少 1 小時，喝水、吃點心、聊潛水", tag: "休息", coords: { lat: 23.2583, lng: 119.6500 } },
-        { time: "11:00", title: "第 4 潛｜二塭 🫧", icon: "🤿", desc: "二塭潛點，地形變化豐富，留意水流方向", tag: "潛水", coords: { lat: 23.2639, lng: 119.6472 } },
-        { time: "12:30", title: "午餐（船上簡餐）", icon: "🍱", desc: "補充能量，好好休息，下午還有一潛", tag: "美食", coords: { lat: 23.2500, lng: 119.6000 } },
-        { time: "14:30", title: "第 5 潛｜沈船 🫧", icon: "🤿", desc: "下午再訪沈船潛點，不同時段的光線帶來不一樣的水下氛圍", tag: "潛水", coords: { lat: 23.2200, lng: 119.5000 } },
-        { time: "16:00", title: "裝備整理 & 自由時間", icon: "🧹", desc: "清洗裝備、寫潛水日誌、甲板上看夕陽", tag: "休息", coords: { lat: 23.2069, lng: 119.4289 } },
-        { time: "17:30", title: "入港七美", icon: "🏝️", desc: "返回七美港停靠", tag: "交通", coords: { lat: 23.2069, lng: 119.4289 } },
-        { time: "18:30", title: "岸上晚餐（七美）", icon: "🦞", desc: "第二晚七美晚餐，試試不同餐廳", tag: "美食", coords: { lat: 23.2069, lng: 119.4289 } },
-        { time: "20:00", title: "自由活動", icon: "🌙", desc: "散步七美、觀星、船上歡唱 KTV 或打麻將", tag: "休息", coords: { lat: 23.2069, lng: 119.4289 } },
-      ],
-      food: [
-        { name: "船上早餐", desc: "簡單但足以補充體力的早餐", price: "含在費用", rating: "🚢 船上" },
-        { name: "船上午餐", desc: "船上簡餐，方便水面休息時補給", price: "含在費用", rating: "🚢 船上" },
-        { name: "七美岸上晚餐", desc: "再訪七美在地餐廳", price: "含在費用", rating: "🏝️ 七美" },
-      ],
-      tips: [
-        "🤿 今天 3 潛，注意控制免停留時間和氮醉風險",
-        "💧 水面休息要多喝水！船上脫水比陸地更快",
-        "📸 帶水下相機的話，清晨那潛光線最美",
-        "🌅 七美的星空非常乾淨，晚上記得抬頭看",
-        "🫧 如果計畫額外加潛（自費），跟潛導提前說",
-      ],
-    },
+    <div class="card">
+        <div class="card-title">🚗 租車（4 天 3 夜）</div>
+        <div class="info-row">
+            <span class="card-label">總金額</span>
+            <span class="card-value">¥88,339（≈ NT$17,500）</span>
+        </div>
+        <div class="info-row">
+            <span class="card-label">平均每天</span>
+            <span class="card-value" style="color:var(--primary-dark);font-weight:700;">NT$4,375 / 天</span>
+        </div>
+        <table class="cost-table" style="margin-top:12px;">
+            <thead><tr><th>明細項目</th><th>日幣</th></tr></thead>
+            <tbody>
+                <tr><td>102 小時租車</td><td>¥74,580</td></tr>
+                <tr><td>兒童安全座椅</td><td>¥1,650</td></tr>
+                <tr><td>免費補償制度</td><td>¥5,500</td></tr>
+                <tr><td>租車安心專案</td><td>¥6,600</td></tr>
+            </tbody>
+        </table>
+        <div class="cost-total">
+            <span>租車合計</span>
+            <span>¥88,330</span>
+        </div>
+    </div>
+</div>
 
-    // ────────── DAY 3 ──────────
-    {
-      date: "7/19（六）",
-      label: "DAY 3",
-      title: "最後兩潛・返航嘉義",
-      subtitle: "上午兩潛後返航，帶著滿滿回憶回家 🏠",
-      diveCount: 2,
-      mapCenter: { lat: 23.30, lng: 119.85, zoom: 9 },
-      stats: [
-        { label: "今日潛數", value: "2 潛", icon: "🤿" },
-        { label: "累計潛數", value: "7 / 7 ✅", icon: "📊" },
-        { label: "返航抵達", value: "~14:30", icon: "🏠" },
-      ],
-      schedule: [
-        { time: "06:30", title: "早餐（船上簡餐）", icon: "☀️", desc: "最後一天，把握每一刻海上時光", tag: "美食", coords: { lat: 23.2069, lng: 119.4289 } },
-        { time: "07:30", title: "出港前往潛點", icon: "🚢", desc: "前往今日潛點", tag: "交通", coords: { lat: 23.2400, lng: 119.5500 } },
-        { time: "08:00", title: "第 6 潛｜沈船 🫧", icon: "🤿", desc: "最後一天的沈船探索，把握清晨最佳能見度", tag: "潛水", coords: { lat: 23.2583, lng: 119.6694 } },
-        { time: "09:30", title: "水面休息", icon: "☕", desc: "最後一次水面休息，補充水分", tag: "休息", coords: { lat: 23.2583, lng: 119.6500 } },
-        { time: "10:30", title: "第 7 潛｜東吉之狼 🫧（最終潛！）", icon: "🤿", desc: "壓軸潛點！東吉之狼，把最震撼的畫面收進記憶裡 🫶", tag: "潛水", coords: { lat: 23.2583, lng: 119.6361 } },
-        { time: "12:00", title: "午餐（船上簡餐）& 返航", icon: "🍱", desc: "收拾裝備、吃午餐、開始返航嘉義", tag: "交通", coords: { lat: 23.30, lng: 119.80 } },
-        { time: "14:30", title: "抵達嘉義布袋港", icon: "🏠", desc: "回到陸地！拆裝卸貨，互道珍重", tag: "交通", coords: { lat: 23.3748, lng: 120.1625 } },
-        { time: "15:00", title: "解散 & 歸途", icon: "🚗", desc: "各自返家，晚餐自理。記得最後一潛後 24 小時內不搭飛機！", tag: "交通", coords: { lat: 23.3748, lng: 120.1625 } },
-      ],
-      food: [
-        { name: "船上早餐 & 午餐", desc: "最後的船上餐食", price: "含在費用", rating: "🚢 船上" },
-        { name: "晚餐自理", desc: "回到陸地後自由覓食", price: "自費", rating: "🏠 嘉義" },
-      ],
-      tips: [
-        "✈️ 最後一潛後 18～24 小時內請勿搭飛機！",
-        "🚗 如果開車回程，注意潛水後的疲勞駕駛",
-        "📱 上岸後記得傳平安訊息給家人",
-        "🧹 裝備回家後要用淡水徹底清洗、陰乾",
-        "📝 趁記憶鮮明，把潛水日誌補齊",
-      ],
-    },
-  ],
+<!-- ===== Tab 2：行程規劃 ===== -->
+<!-- ✏️ 編輯指引：複製一個 .card.day-card 就能加一天，
+     裡面的 .timeline-item 就是每個時間點的活動 -->
+<div id="tab-itinerary" class="section">
+    <h2 class="section-title">📅 行程規劃</h2>
 
-  // ── 行李清單 ──
-  packingList: [
-    { icon: "🪪", text: "潛水證照（AOWD/EANx）" },
-    { icon: "📒", text: "潛水日誌 Log Book" },
-    { icon: "🤿", text: "個人潛水裝備" },
-    { icon: "💻", text: "潛水電腦錶" },
-    { icon: "🔦", text: "水下手電筒" },
-    { icon: "📸", text: "水下相機 / GoPro" },
-    { icon: "💊", text: "暈船藥（上船前 30 分吃）" },
-    { icon: "🧴", text: "海洋友善防曬乳" },
-    { icon: "👕", text: "換洗衣物（3 天份）" },
-    { icon: "🩴", text: "拖鞋 / 防滑鞋" },
-    { icon: "🔋", text: "行動電源 / 充電線" },
-    { icon: "🎒", text: "防水袋" },
-  ],
+    <!-- Day 1 -->
+    <div class="card day-card">
+        <div class="day-header">
+            <div class="day-num">D1</div>
+            <div>
+                <div class="day-title">抵達沖繩 🛬</div>
+                <div class="day-date">6/23（一）</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">17:05</div>
+            <div class="timeline-content">
+                <div class="title">桃園機場出發</div>
+                <div class="desc">中華航空 CI0122</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">19:45</div>
+            <div class="timeline-content">
+                <div class="title">抵達那霸機場</div>
+                <div class="desc">提領行李、前往飯店</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">21:00</div>
+            <div class="timeline-content">
+                <div class="title">Check-in 東急 STAY</div>
+                <div class="desc">放行李、稍作休息</div>
+            </div>
+        </div>
+    </div>
 
-  // ── 結語 ──
-  closing: {
-    title: "🤟 潛水安全，快樂回家",
-    message: "南方四島的海底薰衣草森林、壯觀珊瑚礁和豐富魚群，等你來探索。注意安全、尊重海洋、享受每一次下潛！",
-    signoff: "See you underwater! 🦈🫧🌊",
-  },
+    <!-- Day 2 -->
+    <div class="card day-card">
+        <div class="day-header">
+            <div class="day-num">D2</div>
+            <div>
+                <div class="day-title">那霸市區探索</div>
+                <div class="day-date">6/24（二）</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">09:00</div>
+            <div class="timeline-content">
+                <div class="title">待規劃</div>
+                <div class="desc">在這裡填入你的行程 ✍️</div>
+            </div>
+        </div>
+    </div>
 
-  // ── 潛點備註 ──
-  diveNote: "⚠️ 以上潛點為預定規劃，實際潛點將依當日風浪狀況及夥伴能力做調整，以潛導現場判斷為準。",
+    <!-- Day 3 -->
+    <div class="card day-card">
+        <div class="day-header">
+            <div class="day-num">D3</div>
+            <div>
+                <div class="day-title">移動到北谷</div>
+                <div class="day-date">6/25（三）</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">11:00</div>
+            <div class="timeline-content">
+                <div class="title">退房 → 取車 → 前往北谷</div>
+                <div class="desc">Check-in 柔婕閣飯店</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">14:00</div>
+            <div class="timeline-content">
+                <div class="title">待規劃</div>
+                <div class="desc">在這裡填入你的行程 ✍️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="card day-card">
+        <div class="day-header">
+            <div class="day-num">D4</div>
+            <div>
+                <div class="day-title">北谷 / 中部探索</div>
+                <div class="day-date">6/26（四）</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">09:00</div>
+            <div class="timeline-content">
+                <div class="title">待規劃</div>
+                <div class="desc">在這裡填入你的行程 ✍️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="card day-card">
+        <div class="day-header">
+            <div class="day-num">D5</div>
+            <div>
+                <div class="day-title">回程日 🛫</div>
+                <div class="day-date">6/27（五）</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">15:00</div>
+            <div class="timeline-content">
+                <div class="title">還車、前往機場</div>
+                <div class="desc">預留充裕時間</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">18:20</div>
+            <div class="timeline-content">
+                <div class="title">搭機回台灣</div>
+                <div class="desc">越捷航空 VZ569，18:55 抵達桃園</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Tab 3：清單（準備 + 必買） ===== -->
+<div id="tab-checklist" class="section">
+    <div class="subtab-bar">
+        <button class="subtab active" onclick="switchSubtab('prep')">✅ 準備項目</button>
+        <button class="subtab" onclick="switchSubtab('shopping')">🛍️ 必買物品</button>
+    </div>
+
+    <!-- 準備項目 -->
+    <div id="sub-prep" class="subcontent active">
+        <div class="progress-text" id="prep-progress-text">0 / 0</div>
+        <div class="progress-bar"><div class="progress-fill" id="prep-progress"></div></div>
+        <div class="add-row">
+            <input class="add-input" id="prep-input" placeholder="新增準備項目..." />
+            <button class="add-btn" onclick="addItem('prep')">新增</button>
+        </div>
+        <div id="prep-list"></div>
+    </div>
+
+    <!-- 必買物品 -->
+    <div id="sub-shopping" class="subcontent">
+        <div class="progress-text" id="shopping-progress-text">0 / 0</div>
+        <div class="progress-bar"><div class="progress-fill" id="shopping-progress"></div></div>
+        <div class="add-row">
+            <input class="add-input" id="shopping-input" placeholder="新增必買物品..." />
+            <button class="add-btn" onclick="addItem('shopping')">新增</button>
+        </div>
+        <div id="shopping-list"></div>
+    </div>
+</div>
+
+<!-- ===== Tab 4：記帳 ===== -->
+<!-- 💡 記帳模組說明：
+     ‧ 所有資料存在 localStorage，key = 'okinawa-expenses'
+     ‧ 想加幣別？在 currency 的 <select> 加 <option> 就好
+     ‧ 想加分類？在 category 的 <select> 加 <option>，
+       並在下方 JS 的 categoryIcons 物件加對應 emoji
+     ‧ 想加「誰付的」？取消註解 paidBy 欄位即可
+-->
+<div id="tab-expense" class="section">
+    <h2 class="section-title">💰 旅行記帳</h2>
+
+    <div class="expense-summary" id="expense-summary">
+        <div class="summary-card">
+            <div class="label">總支出 (TWD)</div>
+            <div class="amount" id="total-twd">0</div>
+        </div>
+        <div class="summary-card">
+            <div class="label">總支出 (JPY)</div>
+            <div class="amount" id="total-jpy">0</div>
+        </div>
+    </div>
+
+    <div class="expense-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">金額</label>
+                <input class="form-input" id="exp-amount" type="number" inputmode="decimal" placeholder="0" />
+            </div>
+            <div class="form-group" style="max-width:110px;">
+                <label class="form-label">幣別</label>
+                <select class="form-select" id="exp-currency">
+                    <option value="TWD">TWD</option>
+                    <option value="JPY">JPY</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">分類</label>
+            <select class="form-select" id="exp-category">
+                <option value="餐飲">🍜 餐飲</option>
+                <option value="交通">🚗 交通</option>
+                <option value="住宿">🏨 住宿</option>
+                <option value="購物">🛍️ 購物</option>
+                <option value="門票">🎫 門票</option>
+                <option value="其他">📦 其他</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">備註</label>
+            <input class="form-input" id="exp-note" placeholder="例：國際通晚餐" />
+        </div>
+        <!-- 
+        ✏️ 如果要加「誰付的」功能，取消下面註解：
+        <div class="form-group">
+            <label class="form-label">誰付的</label>
+            <select class="form-select" id="exp-paidby">
+                <option value="爸爸">爸爸</option>
+                <option value="媽媽">媽媽</option>
+                <option value="三鄺">三鄺</option>
+                <option value="Reya">Reya</option>
+                <option value="Luka">Luka</option>
+            </select>
+        </div>
+        -->
+        <button class="submit-btn" onclick="addExpense()">＋ 新增支出</button>
+    </div>
+
+    <div id="expense-list"></div>
+</div>
+
+</div><!-- / .container -->
+
+<!-- ========================================
+     底部導航列
+     ======================================== -->
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('transport', this)">
+        <span class="nav-icon">✈️</span>交通住宿
+    </button>
+    <button class="nav-item" onclick="switchTab('itinerary', this)">
+        <span class="nav-icon">📅</span>行程
+    </button>
+    <button class="nav-item" onclick="switchTab('checklist', this)">
+        <span class="nav-icon">✅</span>清單
+    </button>
+    <button class="nav-item" onclick="switchTab('expense', this)">
+        <span class="nav-icon">💰</span>記帳
+    </button>
+</nav>
+
+<script>
+/* ========================================
+   Tab 切換
+   ======================================== */
+function switchTab(tabId, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ========================================
+   倒數計時
+   ======================================== */
+function updateCountdown() {
+    const target = new Date('2026-06-23T17:05:00+08:00');
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+        document.getElementById('countdown').textContent = '🎉 旅途已經開始！';
+        return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById('countdown').textContent = '⏳ 倒數 ' + days + ' 天 ' + hours + ' 小時';
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+/* ========================================
+   清單子分頁切換
+   ======================================== */
+function switchSubtab(sub) {
+    document.querySelectorAll('.subtab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.subcontent').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('sub-' + sub).classList.add('active');
+}
+
+/* ========================================
+   準備項目 & 必買物品 — localStorage
+   ======================================== */
+// 預設項目（首次使用時自動帶入，可自行修改）
+const defaultPrep = [
+    '護照（效期 6 個月以上）', '日幣現金', '行動電源',
+    '充電線 & 轉接頭', '防曬乳', '雨具',
+    '兒童用品 & 備品', '旅遊保險', '訂位確認信截圖',
+    '租車確認單', 'Wi-Fi 分享器 / eSIM'
+];
+const defaultShopping = [
+    '石垣島辣油', '沖繩黑糖', '紅芋塔',
+    '雪鹽', '泡盛', '藥妝（待列清單）'
+];
+
+function getList(key) {
+    const data = localStorage.getItem('okinawa-' + key);
+    if (data) return JSON.parse(data);
+    const defaults = key === 'prep' ? defaultPrep : defaultShopping;
+    const items = defaults.map((text, i) => ({ id: Date.now() + i, text, checked: false }));
+    localStorage.setItem('okinawa-' + key, JSON.stringify(items));
+    return items;
+}
+
+function saveList(key, items) {
+    localStorage.setItem('okinawa-' + key, JSON.stringify(items));
+}
+
+function renderList(key) {
+    const items = getList(key);
+    const container = document.getElementById(key + '-list');
+    const checked = items.filter(i => i.checked).length;
+    document.getElementById(key + '-progress-text').textContent = checked + ' / ' + items.length;
+    const pct = items.length ? (checked / items.length * 100) : 0;
+    document.getElementById(key + '-progress').style.width = pct + '%';
+
+    container.innerHTML = items.map(item => `
+        <div class="check-item ${item.checked ? 'checked' : ''}" onclick="toggleItem('${key}', ${item.id})">
+            <div class="check-box">${item.checked ? '✓' : ''}</div>
+            <span class="check-text">${item.text}</span>
+            <button class="expense-delete" onclick="event.stopPropagation(); deleteItem('${key}', ${item.id})">×</button>
+        </div>
+    `).join('');
+}
+
+function toggleItem(key, id) {
+    const items = getList(key);
+    const item = items.find(i => i.id === id);
+    if (item) item.checked = !item.checked;
+    saveList(key, items);
+    renderList(key);
+}
+
+function deleteItem(key, id) {
+    let items = getList(key);
+    items = items.filter(i => i.id !== id);
+    saveList(key, items);
+    renderList(key);
+}
+
+function addItem(key) {
+    const input = document.getElementById(key + '-input');
+    const text = input.value.trim();
+    if (!text) return;
+    const items = getList(key);
+    items.unshift({ id: Date.now(), text, checked: false });
+    saveList(key, items);
+    renderList(key);
+    input.value = '';
+}
+
+// Enter 鍵送出
+document.getElementById('prep-input').addEventListener('keydown', e => { if (e.key === 'Enter') addItem('prep'); });
+document.getElementById('shopping-input').addEventListener('keydown', e => { if (e.key === 'Enter') addItem('shopping'); });
+
+renderList('prep');
+renderList('shopping');
+
+/* ========================================
+   記帳功能 — localStorage
+   ✏️ 自訂指引：
+   ‧ categoryIcons：分類對應的 emoji 和底色
+   ‧ addExpense()：新增邏輯，要加欄位改這裡
+   ‧ renderExpenses()：渲染列表
+   ‧ localStorage key = 'okinawa-expenses'
+   ======================================== */
+const categoryIcons = {
+    '餐飲': { icon: '🍜', bg: '#fef3c7' },
+    '交通': { icon: '🚗', bg: '#dbeafe' },
+    '住宿': { icon: '🏨', bg: '#ede9fe' },
+    '購物': { icon: '🛍️', bg: '#fce7f3' },
+    '門票': { icon: '🎫', bg: '#d1fae5' },
+    '其他': { icon: '📦', bg: '#f1f5f9' },
 };
 
-// ═══════════════════════════════════════════════════════════════════
-// 🎨 以下為模板渲染邏輯 — 通常不需要修改
-// ═══════════════════════════════════════════════════════════════════
-
-const { useState, useEffect } = React;
-
-const WEATHER_ICONS = {0:{icon:"☀️",label:"晴天"},1:{icon:"🌤️",label:"大致晴"},2:{icon:"⛅",label:"多雲"},3:{icon:"☁️",label:"陰天"},45:{icon:"🌫️",label:"霧"},48:{icon:"🌫️",label:"霧"},51:{icon:"🌦️",label:"小雨"},53:{icon:"🌦️",label:"中雨"},55:{icon:"🌧️",label:"大雨"},61:{icon:"🌧️",label:"小雨"},63:{icon:"🌧️",label:"中雨"},65:{icon:"🌧️",label:"大雨"},80:{icon:"🌦️",label:"陣雨"},81:{icon:"🌧️",label:"陣雨"},82:{icon:"⛈️",label:"暴雨"},95:{icon:"⛈️",label:"雷暴"}};
-const TAG_COLORS = {交通:{bg:"#e3f2fd",text:"#1565c0"},美食:{bg:"#fff3e0",text:"#e65100"},景點:{bg:"#e8f5e9",text:"#2e7d32"},潛水:{bg:"#e0f7fa",text:"#00695c"},住宿:{bg:"#f3e5f5",text:"#7b1fa2"},休息:{bg:"#fce4ec",text:"#ad1457"},購物:{bg:"#fce4ec",text:"#c62828"},活動:{bg:"#e0f7fa",text:"#00838f"}};
-function getWeatherInfo(c){return WEATHER_ICONS[c]||{icon:"🌡️",label:"—"};}
-
-function useWeather(lat,lng){
-  const[w,setW]=useState(null);const[l,setL]=useState(true);
-  useEffect(()=>{let c=false;(async()=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature&daily=temperature_2m_max,temperature_2m_min,weather_code,uv_index_max,precipitation_probability_max&timezone=Asia/Taipei&forecast_days=16`);if(!r.ok)throw 0;const d=await r.json();if(!c){setW(d);setL(false);}}catch{if(!c)setL(false);}})();return()=>{c=true;};},[lat,lng]);
-  return{weather:w,loading:l};
+function getExpenses() {
+    return JSON.parse(localStorage.getItem('okinawa-expenses') || '[]');
 }
 
-function Hero({trip}){const t=trip.theme;return(
-  <div style={{background:t.heroGradient,padding:"48px 24px 36px",textAlign:"center",position:"relative",overflow:"hidden",borderRadius:"0 0 32px 32px"}}>
-    <div style={{position:"absolute",top:-60,right:-60,width:200,height:200,borderRadius:"50%",background:"rgba(255,255,255,0.06)"}}/>
-    <div style={{position:"absolute",bottom:-30,left:-40,width:140,height:140,borderRadius:"50%",background:"rgba(255,255,255,0.04)"}}/>
-    <div style={{position:"absolute",top:40,left:20,fontSize:24,opacity:0.15}}>🫧</div>
-    <div style={{position:"absolute",top:80,right:30,fontSize:20,opacity:0.12}}>🐠</div>
-    <div style={{position:"absolute",bottom:50,left:50,fontSize:22,opacity:0.1}}>🐢</div>
-    <div style={{fontSize:48,marginBottom:8}}>{trip.hero.emoji}</div>
-    <div style={{display:"inline-block",background:"rgba(255,255,255,0.15)",backdropFilter:"blur(8px)",borderRadius:20,padding:"4px 16px",fontSize:13,color:"#fff",letterSpacing:1,marginBottom:10}}>🌊 {trip.title}</div>
-    <div style={{fontSize:12,color:"rgba(255,255,255,0.8)",marginBottom:6,letterSpacing:2}}>📅 {trip.dateRange}</div>
-    <h1 style={{fontSize:24,fontWeight:800,color:"#fff",margin:"10px 0 6px",lineHeight:1.3}}>{trip.subtitle}</h1>
-    <p style={{fontSize:14,color:"rgba(255,255,255,0.88)",margin:"0 0 20px",lineHeight:1.6}}>{trip.tagline}</p>
-    <div style={{display:"flex",flexWrap:"wrap",gap:8,justifyContent:"center"}}>
-      {trip.info.map((item,i)=>(<div key={i} style={{background:"rgba(255,255,255,0.15)",backdropFilter:"blur(8px)",borderRadius:12,padding:"8px 14px",fontSize:13,color:"#fff",fontWeight:500}}>{item.icon} {item.text}</div>))}
-    </div>
-    {trip.hero.greeting&&<div style={{marginTop:18,fontSize:14,color:"rgba(255,255,255,0.9)",fontWeight:600}}>{trip.hero.greeting}</div>}
-  </div>
-);}
-
-function WeatherWidget({trip,theme}){const{weather,loading}=useWeather(trip.location.lat,trip.location.lng);if(!weather&&!loading)return null;return(
-  <div style={{padding:"12px 20px 4px"}}>
-    <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 10px"}}>🌤️ {trip.location.name} 即時天氣</h3>
-    {loading?(<div style={{background:theme.card,borderRadius:14,padding:"18px",textAlign:"center",boxShadow:"0 2px 8px rgba(0,0,0,0.05)"}}><div style={{fontSize:13,color:theme.textLight}}>⏳ 載入中...</div></div>
-    ):weather?(<div style={{display:"flex",flexDirection:"column",gap:10}}>
-      {weather.current&&(<div style={{background:theme.heroGradient,borderRadius:14,padding:"16px 18px",color:"#fff",display:"flex",alignItems:"center",gap:16}}>
-        <div style={{fontSize:42}}>{getWeatherInfo(weather.current.weather_code).icon}</div>
-        <div style={{flex:1}}>
-          <div style={{fontSize:11,opacity:0.75,marginBottom:2}}>NOW・{trip.location.name}</div>
-          <div style={{fontSize:32,fontWeight:800,lineHeight:1.1}}>{Math.round(weather.current.temperature_2m)}°C</div>
-          <div style={{fontSize:11,opacity:0.8,marginTop:3}}>體感 {Math.round(weather.current.apparent_temperature)}°C｜💨 {Math.round(weather.current.wind_speed_10m)} km/h｜💧 {weather.current.relative_humidity_2m}%</div>
-        </div>
-      </div>)}
-      {weather.daily&&(<div style={{display:"flex",gap:6,overflowX:"auto",WebkitOverflowScrolling:"touch",paddingBottom:4}}>
-        {weather.daily.time.slice(0,7).map((date,i)=>{const wi=getWeatherInfo(weather.daily.weather_code[i]);const isToday=i===0;return(
-          <div key={i} style={{flex:"0 0 auto",minWidth:70,background:isToday?theme.primaryLight:theme.card,borderRadius:12,padding:"10px 8px",textAlign:"center",boxShadow:"0 1px 4px rgba(0,0,0,0.04)",border:isToday?`2px solid ${theme.primary}`:"1px solid rgba(0,0,0,0.04)"}}>
-            <div style={{fontSize:11,color:theme.textLight,marginBottom:3,fontWeight:isToday?700:400}}>{isToday?"今天":date.slice(5)}</div>
-            <div style={{fontSize:22,marginBottom:2}}>{wi.icon}</div>
-            <div style={{fontSize:10,color:theme.textLight,marginBottom:2}}>{wi.label}</div>
-            <div style={{fontSize:12,fontWeight:700,color:theme.text}}><span style={{color:theme.accent}}>{Math.round(weather.daily.temperature_2m_max[i])}°</span><span style={{color:theme.textLight}}>/</span><span style={{color:theme.primary}}>{Math.round(weather.daily.temperature_2m_min[i])}°</span></div>
-            {weather.daily.precipitation_probability_max&&(<div style={{fontSize:10,color:weather.daily.precipitation_probability_max[i]>=50?"#e53e3e":theme.textLight,marginTop:2}}>🌧 {weather.daily.precipitation_probability_max[i]}%</div>)}
-          </div>);})}
-      </div>)}
-      <div style={{fontSize:10,color:theme.textLight,textAlign:"right"}}>資料來源：Open-Meteo・即時更新</div>
-    </div>):null}
-  </div>
-);}
-
-function FeeSection({fees,theme}){if(!fees)return null;return(
-  <div style={{padding:"8px 20px 8px"}}>
-    <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 10px"}}>💰 費用明細</h3>
-    <div style={{display:"flex",gap:10,flexDirection:"column"}}>
-      <div style={{background:"#e8f5e9",borderRadius:14,padding:"14px 16px",border:"1px solid #c8e6c9"}}>
-        <div style={{fontSize:13,fontWeight:700,color:"#2e7d32",marginBottom:8}}>✅ 費用包含</div>
-        {fees.included.map((item,i)=>(<div key={i} style={{fontSize:13,color:theme.text,lineHeight:1.7,paddingLeft:4}}>• {item}</div>))}
-      </div>
-      <div style={{background:"#fce4ec",borderRadius:14,padding:"14px 16px",border:"1px solid #f8bbd0"}}>
-        <div style={{fontSize:13,fontWeight:700,color:"#c62828",marginBottom:8}}>❎ 費用不含</div>
-        {fees.excluded.map((item,i)=>(<div key={i} style={{fontSize:13,color:theme.text,lineHeight:1.7,paddingLeft:4}}>• {item}</div>))}
-      </div>
-    </div>
-  </div>
-);}
-
-function QualificationSection({qualification,theme}){if(!qualification)return null;return(
-  <div style={{padding:"8px 20px 12px"}}>
-    <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 10px"}}>‼️ {qualification.title}</h3>
-    <div style={{background:theme.accentLight,borderRadius:14,padding:"14px 16px",border:`1px solid ${theme.accent}30`}}>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-        {qualification.items.map((item,i)=>(<div key={i} style={{fontSize:13,color:theme.text,lineHeight:1.5}}>{item.icon} {item.text}</div>))}
-      </div>
-      {qualification.note&&(<div style={{fontSize:12,color:theme.textLight,marginTop:10,paddingTop:10,borderTop:`1px solid ${theme.accent}20`,fontStyle:"italic"}}>📋 {qualification.note}</div>)}
-    </div>
-  </div>
-);}
-
-function DayTabs({days,activeDay,onChange,theme}){return(
-  <div style={{display:"flex",gap:0,padding:"16px 16px 0",overflowX:"auto"}}>
-    {days.map((day,i)=>{const a=i===activeDay;return(
-      <button key={i} onClick={()=>onChange(i)} style={{flex:"1 0 auto",minWidth:80,padding:"12px 8px 10px",border:"none",borderBottom:a?`3px solid ${theme.accent}`:"3px solid transparent",background:a?theme.accentLight:"transparent",borderRadius:"12px 12px 0 0",cursor:"pointer",transition:"all 0.25s",textAlign:"center"}}>
-        <div style={{fontSize:11,fontWeight:700,color:a?theme.accent:theme.textLight,letterSpacing:1}}>{day.label}</div>
-        <div style={{fontSize:12,color:a?theme.text:theme.textLight,marginTop:2}}>{day.date.split("（")[0]}</div>
-        {day.diveCount&&<div style={{fontSize:10,color:a?theme.primary:theme.textLight,marginTop:2}}>🤿 ×{day.diveCount}</div>}
-      </button>);})}
-  </div>
-);}
-
-function DayHeader({day,theme}){return(
-  <div style={{padding:"24px 20px 12px"}}>
-    <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6}}>
-      <span style={{background:theme.accent,color:"#fff",fontSize:11,fontWeight:700,padding:"3px 10px",borderRadius:8}}>{day.label}</span>
-      <span style={{fontSize:13,color:theme.textLight}}>{day.date}</span>
-    </div>
-    <h2 style={{fontSize:22,fontWeight:800,color:theme.text,margin:"8px 0 4px"}}>{day.title}</h2>
-    <p style={{fontSize:14,color:theme.textLight,margin:0,lineHeight:1.5}}>{day.subtitle}</p>
-    {day.stats&&(<div style={{display:"flex",gap:8,marginTop:16}}>
-      {day.stats.map((s,i)=>(<div key={i} style={{flex:1,background:theme.primaryLight,borderRadius:12,padding:"10px 12px",textAlign:"center"}}>
-        <div style={{fontSize:16,marginBottom:2}}>{s.icon}</div>
-        <div style={{fontSize:15,fontWeight:700,color:theme.primary}}>{s.value}</div>
-        <div style={{fontSize:11,color:theme.textLight,marginTop:2}}>{s.label}</div>
-      </div>))}
-    </div>)}
-  </div>
-);}
-
-function MapSection({day,theme}){
-  const locs=day.schedule.filter(s=>s.coords);if(locs.length===0)return null;
-  const u=[];const seen=new Set();locs.forEach(l=>{const k=`${l.coords.lat},${l.coords.lng}`;if(!seen.has(k)){seen.add(k);u.push(l);}});
-  const c=day.mapCenter||{lat:u.reduce((s,l)=>s+l.coords.lat,0)/u.length,lng:u.reduce((s,l)=>s+l.coords.lng,0)/u.length,zoom:10};
-  const mapsUrl=`https://www.google.com/maps/dir/${u.map(l=>`${l.coords.lat},${l.coords.lng}`).join("/")}/`;
-  const embedUrl=`https://maps.google.com/maps?q=${c.lat},${c.lng}&z=${c.zoom}&output=embed`;
-  return(
-    <div style={{padding:"8px 20px 16px"}}>
-      <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 12px"}}>🗺️ 今日路線導覽</h3>
-      <div style={{borderRadius:14,overflow:"hidden",boxShadow:"0 2px 12px rgba(0,0,0,0.08)",marginBottom:12,border:"1px solid rgba(0,0,0,0.06)"}}>
-        <iframe src={embedUrl} width="100%" height="200" style={{border:0,display:"block"}} allowFullScreen loading="lazy" title={`${day.label} map`}/>
-      </div>
-      <div style={{background:theme.card,borderRadius:14,padding:"14px 16px",boxShadow:"0 2px 8px rgba(0,0,0,0.05)",border:"1px solid rgba(0,0,0,0.04)"}}>
-        <div style={{fontSize:13,fontWeight:600,color:theme.text,marginBottom:10}}>📍 路線順序</div>
-        {u.map((loc,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:10}}>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",width:28,flexShrink:0}}>
-            <div style={{width:24,height:24,borderRadius:"50%",background:theme.primary,color:"#fff",fontSize:12,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center"}}>{i+1}</div>
-            {i<u.length-1&&<div style={{width:2,height:16,background:`${theme.primary}30`}}/>}
-          </div>
-          <div style={{flex:1,paddingBottom:i<u.length-1?2:0}}><span style={{fontSize:14}}>{loc.icon} </span><span style={{fontSize:13,color:theme.text}}>{loc.title}</span></div>
-        </div>))}
-        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8,marginTop:14,padding:"10px 16px",background:theme.primary,color:"#fff",borderRadius:10,textDecoration:"none",fontSize:13,fontWeight:600}}>🗺️ 在 Google Maps 開啟完整路線</a>
-      </div>
-    </div>
-  );
+function saveExpenses(list) {
+    localStorage.setItem('okinawa-expenses', JSON.stringify(list));
 }
 
-function Timeline({schedule,theme}){return(
-  <div style={{padding:"8px 20px 16px"}}>
-    <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 16px"}}>📋 當日行程</h3>
-    <div style={{position:"relative"}}>
-      <div style={{position:"absolute",left:44,top:8,bottom:8,width:2,background:`linear-gradient(to bottom, ${theme.primary}22, ${theme.primary}44, ${theme.primary}22)`,borderRadius:1}}/>
-      {schedule.map((item,i)=>{const ts=TAG_COLORS[item.tag]||{bg:"#f5f5f5",text:"#666"};const isDive=item.tag==="潛水";return(
-        <div key={i} style={{display:"flex",gap:14,marginBottom:i<schedule.length-1?4:0,position:"relative",alignItems:"flex-start"}}>
-          <div style={{width:36,fontSize:12,fontWeight:700,color:theme.primary,paddingTop:14,textAlign:"right",fontVariantNumeric:"tabular-nums",flexShrink:0}}>{item.time}</div>
-          <div style={{width:14,height:14,borderRadius:"50%",background:isDive?theme.primary:theme.card,border:`3px solid ${theme.primary}`,flexShrink:0,marginTop:14,position:"relative",zIndex:1}}/>
-          <div style={{flex:1,background:isDive?theme.primaryLight:theme.card,borderRadius:14,padding:"12px 14px",boxShadow:"0 2px 8px rgba(0,0,0,0.06)",border:isDive?`2px solid ${theme.primary}30`:"1px solid rgba(0,0,0,0.04)"}}>
-            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:4,flexWrap:"wrap"}}>
-              <span style={{fontSize:18}}>{item.icon}</span>
-              <span style={{fontSize:14,fontWeight:700,color:theme.text}}>{item.title}</span>
-              {item.tag&&<span style={{fontSize:10,fontWeight:600,padding:"2px 8px",borderRadius:6,background:ts.bg,color:ts.text}}>{item.tag}</span>}
+function addExpense() {
+    const amount = parseFloat(document.getElementById('exp-amount').value);
+    if (!amount || amount <= 0) return alert('請輸入金額');
+    const currency = document.getElementById('exp-currency').value;
+    const category = document.getElementById('exp-category').value;
+    const note = document.getElementById('exp-note').value.trim();
+    // 如果有啟用「誰付的」，取消下行註解：
+    // const paidBy = document.getElementById('exp-paidby').value;
+
+    const expense = {
+        id: Date.now(),
+        amount,
+        currency,
+        category,
+        note: note || category,
+        date: new Date().toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        // paidBy,  // 取消註解以啟用
+    };
+
+    const list = getExpenses();
+    list.unshift(expense);
+    saveExpenses(list);
+    renderExpenses();
+
+    // 清空表單
+    document.getElementById('exp-amount').value = '';
+    document.getElementById('exp-note').value = '';
+}
+
+function deleteExpense(id) {
+    let list = getExpenses();
+    list = list.filter(e => e.id !== id);
+    saveExpenses(list);
+    renderExpenses();
+}
+
+function renderExpenses() {
+    const list = getExpenses();
+    const container = document.getElementById('expense-list');
+
+    // 計算總額
+    let totalTWD = 0, totalJPY = 0;
+    list.forEach(e => {
+        if (e.currency === 'TWD') totalTWD += e.amount;
+        else if (e.currency === 'JPY') totalJPY += e.amount;
+    });
+    document.getElementById('total-twd').textContent = totalTWD.toLocaleString();
+    document.getElementById('total-jpy').textContent = totalJPY.toLocaleString();
+
+    if (list.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="icon">📝</div><div>還沒有支出紀錄<br>旅途中隨手記一筆吧！</div></div>';
+        return;
+    }
+
+    container.innerHTML = list.map(e => {
+        const cat = categoryIcons[e.category] || categoryIcons['其他'];
+        const symbol = e.currency === 'JPY' ? '¥' : '$';
+        return `
+        <div class="expense-item">
+            <div class="expense-icon" style="background:${cat.bg}">${cat.icon}</div>
+            <div class="expense-info">
+                <div class="name">${e.note}</div>
+                <div class="meta">${e.date}${e.paidBy ? ' · ' + e.paidBy + ' 付' : ''}</div>
             </div>
-            <p style={{fontSize:13,color:theme.textLight,margin:0,lineHeight:1.5}}>{item.desc}</p>
-          </div>
-        </div>);})}
-    </div>
-  </div>
-);}
-
-function FoodSection({food,theme}){if(!food||!food.length)return null;return(
-  <div style={{padding:"8px 20px 16px"}}>
-    <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 12px"}}>🍽️ 今日餐食</h3>
-    <div style={{display:"flex",flexDirection:"column",gap:10}}>
-      {food.map((item,i)=>(<div key={i} style={{background:theme.card,borderRadius:14,padding:"14px 16px",boxShadow:"0 2px 8px rgba(0,0,0,0.05)",border:"1px solid rgba(0,0,0,0.04)",display:"flex",justifyContent:"space-between",alignItems:"center",gap:12}}>
-        <div style={{flex:1}}><div style={{fontSize:15,fontWeight:700,color:theme.text,marginBottom:3}}>{item.name}</div><div style={{fontSize:13,color:theme.textLight,lineHeight:1.4}}>{item.desc}</div></div>
-        <div style={{textAlign:"right",flexShrink:0}}><div style={{fontSize:13,fontWeight:600,color:theme.accent}}>{item.price}</div><div style={{fontSize:11,color:theme.textLight}}>{item.rating}</div></div>
-      </div>))}
-    </div>
-  </div>
-);}
-
-function TipsSection({tips,theme}){if(!tips||!tips.length)return null;return(
-  <div style={{padding:"8px 20px 20px"}}>
-    <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 12px"}}>💡 行程小 TIPS</h3>
-    <div style={{background:theme.primaryLight,borderRadius:14,padding:"14px 16px",border:`1px solid ${theme.primary}20`}}>
-      {tips.map((tip,i)=>(<div key={i} style={{fontSize:13,color:theme.text,lineHeight:1.6,marginBottom:i<tips.length-1?8:0,paddingBottom:i<tips.length-1?8:0,borderBottom:i<tips.length-1?`1px solid ${theme.primary}15`:"none"}}>{tip}</div>))}
-    </div>
-  </div>
-);}
-
-function PackingList({items,theme}){if(!items||!items.length)return null;return(
-  <div style={{padding:"8px 20px 20px"}}>
-    <h3 style={{fontSize:16,fontWeight:700,color:theme.text,margin:"0 0 12px"}}>🧳 裝備 & 行李清單</h3>
-    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-      {items.map((item,i)=>(<div key={i} style={{background:theme.card,borderRadius:10,padding:"10px 12px",fontSize:13,color:theme.text,boxShadow:"0 1px 4px rgba(0,0,0,0.04)",border:"1px solid rgba(0,0,0,0.04)"}}>{item.icon} {item.text}</div>))}
-    </div>
-  </div>
-);}
-
-function Closing({closing,theme}){if(!closing)return null;return(
-  <div style={{padding:"8px 20px 32px"}}>
-    <div style={{background:theme.heroGradient,borderRadius:18,padding:"24px 20px",textAlign:"center"}}>
-      <h3 style={{fontSize:18,fontWeight:700,color:"#fff",margin:"0 0 10px"}}>{closing.title}</h3>
-      <p style={{fontSize:14,color:"rgba(255,255,255,0.9)",margin:"0 0 16px",lineHeight:1.7}}>{closing.message}</p>
-      <div style={{fontSize:16,fontWeight:700,color:"#fff"}}>{closing.signoff}</div>
-    </div>
-  </div>
-);}
-
-function App(){
-  const[activeDay,setActiveDay]=useState(0);
-  const trip=TRIP;const t=trip.theme;const currentDay=trip.days[activeDay];
-  return(
-    <div style={{maxWidth:480,margin:"0 auto",background:t.bg,minHeight:"100vh",fontFamily:'-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif'}}>
-      <Hero trip={trip}/>
-      <WeatherWidget trip={trip} theme={t}/>
-      <FeeSection fees={trip.fees} theme={t}/>
-      <QualificationSection qualification={trip.qualification} theme={t}/>
-      <DayTabs days={trip.days} activeDay={activeDay} onChange={setActiveDay} theme={t}/>
-      <div style={{height:1,background:`linear-gradient(to right, transparent, ${t.primary}20, transparent)`,margin:"0 20px"}}/>
-      <DayHeader day={currentDay} theme={t}/>
-      <MapSection day={currentDay} theme={t}/>
-      <Timeline schedule={currentDay.schedule} theme={t}/>
-      <FoodSection food={currentDay.food} theme={t}/>
-      <TipsSection tips={currentDay.tips} theme={t}/>
-      {activeDay===0&&<PackingList items={trip.packingList} theme={t}/>}
-      {trip.diveNote&&(
-        <div style={{padding:"4px 20px 12px"}}>
-          <div style={{background:`${t.accent}12`,border:`1px solid ${t.accent}30`,borderRadius:12,padding:"12px 16px",display:"flex",gap:10,alignItems:"flex-start"}}>
-            <span style={{fontSize:18,flexShrink:0,lineHeight:1.3}}>🌊</span>
-            <p style={{fontSize:13,color:t.text,margin:0,lineHeight:1.6}}>{trip.diveNote}</p>
-          </div>
-        </div>
-      )}
-      {(activeDay===0||activeDay===trip.days.length-1)&&<Closing closing={trip.closing} theme={t}/>}
-      <div style={{textAlign:"center",padding:"16px 20px 32px"}}>
-        <div style={{fontSize:11,color:t.textLight}}>✨ Made with Cho-Agent · Travel Itinerary Template</div>
-      </div>
-    </div>
-  );
+            <div class="expense-amount">${symbol}${e.amount.toLocaleString()}</div>
+            <button class="expense-delete" onclick="deleteExpense(${e.id})">×</button>
+        </div>`;
+    }).join('');
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+renderExpenses();
 </script>
 </body>
 </html>
